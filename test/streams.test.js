@@ -29,10 +29,10 @@ test('extractTwitchLogin корректно разбирает ссылки, л�
   assert.equal(extractTwitchLogin(null), null);
 });
 
-test('buildStreamAlertPayload формирует сообщение, embed и кнопку в стиле 2pz', () => {
+test('buildStreamAlertPayload формирует сообщение, embed и кнопку для канала Twitch', () => {
   const stream = {
     id: '12345',
-    title: '🔥 Вайп Rust на 2pz!',
+    title: '🔥 Вайп Rust в субботу!',
     game: 'Rust',
     viewers: 50,
     createdAt: '2026-10-20T10:00:00.000Z',
@@ -50,7 +50,7 @@ test('buildStreamAlertPayload формирует сообщение, embed и к
   assert.equal(payload.embeds.length, 1);
 
   const embed = payload.embeds[0].toJSON();
-  assert.equal(embed.title, '🔥 Вайп Rust на 2pz!');
+  assert.equal(embed.title, '🔥 Вайп Rust в субботу!');
   assert.equal(embed.url, 'https://www.twitch.tv/chotki_mops');
   assert.equal(embed.color, 0x7c6cff);
   assert.equal(embed.author.name, 'chotki_mops начал стрим!');

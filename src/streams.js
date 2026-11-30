@@ -10,7 +10,7 @@ import {
 
 const GQL_URL = 'https://gql.twitch.tv/gql';
 const GQL_CLIENT_ID = 'kimne78kx3ncx6brgo4mv6wki5h1ko';
-const TWITCH_COLOR = 0x7c6cff; // Фирменный стиль 2pz
+const TWITCH_COLOR = 0x7c6cff;
 
 export function extractTwitchLogin(input) {
   if (!input) return null;
@@ -101,7 +101,7 @@ export function buildStreamAlertPayload({ login, displayName, avatar, stream, pi
       { name: '⏰ Начало', value: `<t:${createdUnix}:t> (<t:${createdUnix}:R>)`, inline: true },
     )
     .setImage(`https://static-cdn.jtvnw.net/previews-ttv/live_user_${login}-1280x720.jpg?v=${Date.now()}`)
-    .setFooter({ text: '2pz · Twitch' })
+    .setFooter({ text: 'Twitch' })
     .setTimestamp(createdDate);
 
   const button = new ButtonBuilder()
@@ -440,7 +440,7 @@ export function createStreamAlerts({ client, db, servers, pollIntervalMs = 60_00
       if (!stream) {
         stream = {
           id: 'test_stream',
-          title: '🔥 Тестовый стрим 2pz / Rust / Вайп',
+          title: '🔥 Тестовый стрим / Rust / Вайп',
           game: 'Rust',
           viewers: 77,
           createdAt: new Date().toISOString(),

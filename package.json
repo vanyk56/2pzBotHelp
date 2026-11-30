@@ -1,8 +1,8 @@
 {
-  "name": "2pz-ticket-bot",
+  "name": "discord-ticket-bot",
   "version": "1.0.0",
   "private": true,
-  "description": "Discord-бот заявок в клан с ИИ-ассистентом; тикеты хранятся в Neon (Postgres)",
+  "description": "Discord-бот для заявок и модерации с ИИ-ассистентом и хранением тикетов в Neon (Postgres)",
   "type": "module",
   "main": "src/index.js",
   "engines": {

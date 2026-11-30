@@ -15,7 +15,7 @@ import {
 export const IDEAS_COMMANDS = [
   {
     name: 'ideas',
-    description: 'Управление идеями и предложениями клана',
+    description: 'Управление идеями и предложениями сервера',
     options: [
       {
         name: 'panel',
@@ -80,10 +80,10 @@ export function buildIdeasPanelPayload(guild = null) {
     .setColor(0x5865f2)
     .setTitle('💡 Идеи и предложения')
     .setDescription(
-      'Предложите изменение или новую возможность для развития клана. После публикации участники смогут проголосовать.',
+      'Предложите изменение или новую возможность для развития сервера. После публикации участники смогут проголосовать.',
     );
 
-  const customEmoji = guild?.emojis?.cache?.find((e) => e.name === '2pz_idea');
+  const customEmoji = guild?.emojis?.cache?.find((e) => e.name === 'help_idea');
 
   const button = new ButtonBuilder()
     .setCustomId(IDEA_OPEN_MODAL_ID)
@@ -106,7 +106,7 @@ export function buildIdeaModal() {
   const titleInput = new TextInputBuilder()
     .setCustomId('title')
     .setLabel('Суть идеи / Название')
-    .setPlaceholder('Например: Организовать клановый турнир или добавить тир-лист')
+    .setPlaceholder('Например: Организовать турнир для участников или добавить тир-лист')
     .setStyle(TextInputStyle.Short)
     .setRequired(true)
     .setMinLength(3)
@@ -130,7 +130,7 @@ export function buildIdeaModal() {
     );
 }
 
-export function buildIdeaMessagePayload({ idea, yesCount = 0, noCount = 0, guildName = '2pz' }) {
+export function buildIdeaMessagePayload({ idea, yesCount = 0, noCount = 0, guildName = 'Discord-сервер' }) {
   const embed = new EmbedBuilder()
     .setColor(0x5865f2)
     .setTitle(`💡 Идея: ${idea.title}`)
@@ -183,7 +183,7 @@ export function buildIdeaDecisionModal(status, ideaId) {
     .setPlaceholder(
       isAccepted
         ? 'Например: Будет добавлено в ближайшем обновлении или принято в план...'
-        : 'Например: Не подходит для текущего формата клана или отклонено голосованием...',
+        : 'Например: Не подходит для текущего формата сервера или отклонено голосованием...',
     )
     .setStyle(TextInputStyle.Paragraph)
     .setRequired(false)
@@ -201,7 +201,7 @@ export function buildDecidedIdeaMessagePayload({
   decidedBy,
   decisionNote = null,
   counts = { yes: 0, no: 0 },
-  guildName = '2pz',
+  guildName = 'Discord-сервер',
 }) {
   const isAccepted = status === 'accepted';
   const embed = new EmbedBuilder()
@@ -397,7 +397,7 @@ export function createIdeasManager({ db, client, servers }) {
             decidedBy: interaction.user.id,
             decisionNote,
             counts,
-            guildName: interaction.guild?.name || '2pz',
+            guildName: interaction.guild?.name || 'Discord-сервер',
           });
           await msg.edit(payload).catch(() => {});
         }
@@ -417,7 +417,7 @@ export function createIdeasManager({ db, client, servers }) {
             .setTitle(isAccepted ? '✅ Идея официально одобрена!' : '❌ Идея официально отклонена')
             .setDescription(
               isAccepted
-                ? `Администрация одобрила данное предложение! Спасибо за вклад в развитие клана.`
+                ? `Администрация одобрила данное предложение! Спасибо за вклад в развитие сервера.`
                 : `Администрация рассмотрела данное предложение и приняла решение отклонить его.`,
             )
             .addFields(
@@ -457,7 +457,7 @@ export function createIdeasManager({ db, client, servers }) {
           .setColor(isAccepted ? 0x57f287 : 0xed4245)
           .setTitle(isAccepted ? '✅ Ваша идея была одобрена!' : '❌ Ваша идея была отклонена')
           .setDescription(
-            `Ваша идея **«${idea.title}»** на сервере **${interaction.guild?.name || '2pz'}** была рассмотрена модерацией.`,
+            `Ваша идея **«${idea.title}»** на сервере **${interaction.guild?.name || 'Discord-сервер'}** была рассмотрена модерацией.`,
           )
           .addFields(
             { name: '⚖️ Статус', value: isAccepted ? '✅ Одобрено' : '❌ Отклонено', inline: true },
@@ -574,12 +574,12 @@ export function createIdeasManager({ db, client, servers }) {
       idea,
       yesCount: 0,
       noCount: 0,
-      guildName: interaction.guild?.name || '2pz',
+      guildName: interaction.guild?.name || 'Discord-сервер',
     });
 
     const ideaMessage = await targetChannel.send(payload);
 
-    // Создаём ветку (thread) под сообщением идеи для обсуждений соклановцами
+    // Создаём ветку (thread) под сообщением идеи для обсуждения участниками
     let thread = null;
     try {
       // Убеждаемся, что права на канал настроены, чтобы участники могли писать в ветках
@@ -667,7 +667,7 @@ export function createIdeasManager({ db, client, servers }) {
 
   async function handleDecideButton(interaction, server) {
     if (!isStaff(interaction.member, server)) {
-      return replyEphemeral(interaction, '⚠️ Принятие решения по идеям доступно только модерации клана.');
+      return replyEphemeral(interaction, '⚠️ Принятие решения по идеям доступно только модерации сервера.');
     }
 
     const match = interaction.customId.slice(IDEA_DECIDE_PREFIX.length).match(/^(accepted|rejected):(\d+)$/);
@@ -691,7 +691,7 @@ export function createIdeasManager({ db, client, servers }) {
 
   async function handleDecideModalSubmit(interaction, server) {
     if (!isStaff(interaction.member, server)) {
-      return replyEphemeral(interaction, '⚠️ Принятие решения по идеям доступно только модерации клана.');
+      return replyEphemeral(interaction, '⚠️ Принятие решения по идеям доступно только модерации сервера.');
     }
 
     const match = interaction.customId.slice(IDEA_DECIDE_MODAL_PREFIX.length).match(/^(accepted|rejected):(\d+)$/);

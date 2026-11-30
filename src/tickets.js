@@ -45,28 +45,22 @@ import { buildVerdictCardAttachment, buildDialogueCardAttachment } from './ticke
 export async function ensureTicketEmojis(guild) {
   if (!guild?.emojis) return;
   await guild.emojis.fetch().catch(() => {});
-  const list = [
-    { name: '2pz_caller', file: '2pz_caller.png' },
-    { name: '2pz_media', file: '2pz_media.png' },
-    { name: '2pz_mod', file: '2pz_mod.png' },
-    { name: '2pz_warn', file: '2pz_warn.png' },
-    { name: '2pz_report', file: '2pz_report.png' },
-    { name: '2pz_clan', file: '2pz_clan.png' },
-    { name: '2pz_idea', file: '2pz_idea.png' },
+  const names = [
+    'help_caller', 'help_media', 'help_mod', 'help_warn', 'help_report', 'help_application', 'help_idea',
   ];
-  for (const item of list) {
-    if (guild.emojis.cache.some((e) => e.name === item.name)) continue;
+  for (const name of names) {
+    if (guild.emojis.cache.some((emoji) => emoji.name === name)) continue;
     try {
-      const attachment = readFileSync(new URL(`../assets/emoji/${item.file}`, import.meta.url));
-      await guild.emojis.create({ name: item.name, attachment });
-      console.log(`Загружен кастомный 3D эмодзи :${item.name}: на сервер «${guild.name}»`);
+      const attachment = readFileSync(new URL(`../assets/emoji/${name}.png`, import.meta.url));
+      await guild.emojis.create({ name, attachment });
+      console.log(`Загружен кастомный 3D эмодзи :${name}: на сервер «${guild.name}»`);
     } catch (err) {
-      console.warn(`Не удалось загрузить эмодзи ${item.name} на «${guild.name}»:`, err.message);
+      console.warn(`Не удалось загрузить эмодзи ${name} на «${guild.name}»:`, err.message);
     }
   }
 }
 
-// Кнопка открытия формы: ticket:open:<id типа>. Старый ticket:open означает клан (панели, опубликованные до перехода)
+// Кнопка открытия формы: ticket:open:<id типа>. Старый ticket:open открывает основную анкету.
 const OPEN_PREFIX = 'ticket:open:';
 const LEGACY_OPEN_ID = 'ticket:open';
 const SELECT_OPEN_ID = 'ticket:select_open';
@@ -82,13 +76,13 @@ const DELETE_DELAY_MS = 10_000;
 // Сколько минут ждём второе окно анкеты, пока игрок его не открыл
 const FORM_TTL_MS = 15 * 60 * 1000;
 // Отметка, по которой находим старые сообщения с правилами, чтобы заменить их новыми
-const RULES_MARK = { public: '📜 Правила сервера', private: '📜 Правила клана' };
+const RULES_MARK = { public: '📜 Правила сервера', private: '📜 Внутренние правила' };
 // Лимит Discord: до 10 embed (и 10 файлов) в одном сообщении
 const RULES_PER_MESSAGE = 10;
 // Цвет полосы embed под фон Discord, чтобы карточки выглядели одним столбиком
 const RULES_COLOR = 0x2b2d31;
 
-// Кнопки модерации под заявкой (подписи как в старом боте 2pzbot)
+// Кнопки модерации под заявкой
 const STAFF_BUTTONS = [
   { action: 'accept', label: 'Принять', style: ButtonStyle.Success, status: 'accepted' },
   { action: 'review', label: 'Взять на рассмотрение', style: ButtonStyle.Secondary, status: 'in_review' },
@@ -138,9 +132,13 @@ export function buildReasonModal() {
     .addComponents(new ActionRowBuilder().addComponents(reason));
 }
 
-// Обращается ли сообщение к боту: упоминание или слово «бот» / «2pzbot» отдельно
-export function addressesBot(text, botId) {
-  return text.includes(`<@${botId}>`) || /(^|[^\p{L}])(бот|2pzbot)([^\p{L}]|$)/iu.test(text);
+// Распознаёт упоминание, слово «бот» или текущее имя бота в Discord.
+export function addressesBot(text, botId, botName) {
+  if (text.includes(`<@${botId}>`) || /(^|[^\p{L}])бот([^\p{L}]|$)/iu.test(text)) return true;
+  if (!botName) return false;
+
+  const escapedName = botName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${escapedName}([^\\p{L}\\p{N}]|$)`, 'iu').test(text);
 }
 
 // Плашка при закрытии тикета; note — необязательная первая строка (например, решение модератора)
@@ -212,7 +210,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
     for (const chunk of splitMessage(reply)) {
       await channel.send({ content: chunk, allowedMentions: { parse: [] } });
     }
-    await db.addMessage(ticket.id, { role: 'assistant', authorName: '2pzbot', content: reply });
+    await db.addMessage(ticket.id, { role: 'assistant', authorName: 'Ассистент', content: reply });
   }
 
   function staffRow() {
@@ -269,7 +267,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
               value: type.id,
               description: type.description || type.title || 'Подать заявку',
             };
-            const customEmojiName = type.customEmoji || `2pz_${type.id}`;
+            const customEmojiName = type.customEmoji || `help_${type.id}`;
             const customEmoji = targetGuild?.emojis?.cache?.find((e) => e.name === customEmojiName);
             if (customEmoji) {
               opt.emoji = { id: customEmoji.id, name: customEmoji.name };
@@ -293,7 +291,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
       .setLabel(type.button)
       .setStyle(ButtonStyle.Primary);
 
-    const customEmojiName = type.customEmoji || `2pz_${type.id}`;
+    const customEmojiName = type.customEmoji || `help_${type.id}`;
     const customEmoji = targetGuild?.emojis?.cache?.find((e) => e.name === customEmojiName);
     if (customEmoji) {
       button.setEmoji(customEmoji.id);
@@ -334,7 +332,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
     return replyEphemeral(interaction, `Панель опубликована в <#${channel.id}>.`);
   }
 
-  // Правила картинками: публичные и клановые, в выбранном канале, закрепляются. Старые правила заменяются
+  // Правила картинками: публичные и внутренние, в выбранном канале, закрепляются. Старые правила заменяются
   async function rulesCommand(interaction, server) {
     if (!isStaff(interaction.member, server)) return replyEphemeral(interaction, 'Команда только для модерации.');
 
@@ -344,7 +342,11 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
     const pins = await channel.messages.fetchPins().catch(() => null);
     const marks = Object.values(RULES_MARK);
     for (const { message } of pins?.items ?? []) {
-      if (message.author.id === client.user.id && marks.includes(message.content)) {
+      if (message.author.id !== client.user.id) continue;
+      // Ранее опубликованные внутренние правила узнаём по их вложениям.
+      const isOldRules = message.content.startsWith('📜 Правила ') &&
+        message.attachments.some(({ name }) => /^private-\d+\.png$/u.test(name));
+      if (marks.includes(message.content) || isOldRules) {
         await message.unpin().catch(() => {});
         await message.delete().catch(() => {});
       }
@@ -710,7 +712,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
           dialogueCardAttachment = await buildDialogueCardAttachment({
             ticketId: ticket.id,
             typeName: findType(ticket.ticket_type)?.name || 'Тикет',
-            guildName: interaction.guild?.name || '2PZ CLAN',
+            guildName: interaction.guild?.name || 'Discord-сервер',
             messages: [...messagesArray].reverse(),
           }).catch(() => null);
         }
@@ -730,7 +732,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
           if (transcriptAttachment) dmFiles.push(transcriptAttachment);
 
           await dmUser.send({
-            content: `📄 **История вашего тикета #${ticket.id} (${typeName})**\nСервер: **${interaction.guild?.name || '2pz'}**\nТикет закрыт модерацией:`,
+            content: `📄 **История вашего тикета #${ticket.id} (${typeName})**\nСервер: **${interaction.guild?.name || 'Discord-сервер'}**\nТикет закрыт модерацией:`,
             files: dmFiles,
           }).catch(() => {});
         }
@@ -971,7 +973,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
             typeName,
             status: 'accepted',
             moderator: interaction.user.username,
-            guildName: interaction.guild?.name || '2PZ CLAN',
+            guildName: interaction.guild?.name || 'Discord-сервер',
           }).catch(() => null);
 
           if (cardAttachment) {
@@ -1152,7 +1154,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
     });
 
     const staffTalk = await db.recentStaffMessages(ticket.id, STAFF_SILENCE_MINUTES);
-    if (staffTalk.some((text) => !addressesBot(text, client.user.id))) return;
+    if (staffTalk.some((text) => !addressesBot(text, client.user.id, client.user.username))) return;
 
     enqueue(message.channelId, () => respond(message.channel, { fallback: REPLY_FALLBACK, skippable: true }));
   }

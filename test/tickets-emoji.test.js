@@ -12,13 +12,13 @@ test('ensureTicketEmojis экспортируется и является фун
 
 test('assets/emoji содержит все 7 3D иконок высокого разрешения', () => {
   const expected = [
-    '2pz_caller.png',
-    '2pz_media.png',
-    '2pz_mod.png',
-    '2pz_warn.png',
-    '2pz_report.png',
-    '2pz_clan.png',
-    '2pz_idea.png',
+    'help_caller.png',
+    'help_media.png',
+    'help_mod.png',
+    'help_warn.png',
+    'help_report.png',
+    'help_application.png',
+    'help_idea.png',
   ];
 
   for (const file of expected) {
@@ -35,7 +35,7 @@ test('config/tickets.json содержит customEmoji для всех типо�
 
   for (const t of types) {
     assert.ok(t.customEmoji, `Тип ${t.id} должен содержать customEmoji`);
-    assert.ok(t.customEmoji.startsWith('2pz_'));
+    assert.ok(t.customEmoji.startsWith('help_'));
   }
 });
 
@@ -43,7 +43,7 @@ test('buildIdeasPanelPayload подставляет кастомный эмод�
   const fakeGuild = {
     emojis: {
       cache: [
-        { id: '111222333444555666', name: '2pz_idea' },
+        { id: '111222333444555666', name: 'help_idea' },
       ],
     },
   };

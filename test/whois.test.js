@@ -7,7 +7,7 @@ test('WHOIS_COMMAND корректно сконфигурирована', () => 
   assert.ok(WHOIS_COMMAND.options.some((o) => o.name === 'user' && o.required));
 });
 
-test('buildWhoisEmbed строит информативный embed для принятого соклановца с варнами', () => {
+test('buildWhoisEmbed строит информативный embed для принятого игрока с варнами', () => {
   const targetUser = {
     id: '123456789012345678',
     username: 'best_player',
@@ -54,8 +54,8 @@ test('buildWhoisEmbed строит информативный embed для пр�
   }).toJSON();
 
   assert.ok(embed.title.includes('best_player'));
-  assert.ok(embed.description.includes('Принят в клан'));
-  assert.ok(embed.fields.some((f) => f.name === '🛡️ Данные соклановца' && f.value.includes('Артём')));
+  assert.ok(embed.description.includes('Заявка принята'));
+  assert.ok(embed.fields.some((f) => f.name === '🛡️ Данные игрока' && f.value.includes('Артём')));
   assert.ok(embed.fields.some((f) => f.name === '🎮 Steam' && f.value.includes('3200 ч.')));
   assert.ok(embed.fields.some((f) => f.name === '⚠️ Предупреждения (Варны)' && f.value.includes('1/3')));
   assert.ok(embed.fields.some((f) => f.name === '🎫 История тикетов' && f.value.includes('#15')));

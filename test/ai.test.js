@@ -54,7 +54,7 @@ test('сообщения модерации и системные события
     { role: 'user', author_name: 'florikrossee', content: 'Когда ответите?' },
     { role: 'staff', author_name: 'Moder', content: 'Скоро позвоним' },
     { role: 'system', author_name: null, content: 'Статус заявки: игрок вызван на обзвон' },
-    { role: 'assistant', author_name: '2pzbot', content: 'Ожидайте обзвона.' },
+    { role: 'assistant', author_name: 'Ассистент', content: 'Ожидайте обзвона.' },
   ]);
 
   assert.equal(messages[0].role, 'system');

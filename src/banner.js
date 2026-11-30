@@ -131,7 +131,7 @@ export async function renderBanner(data) {
   return new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng();
 }
 
-// Квадрат карты с координатой, например G12: зона, где строится клан. Возвращает PNG 400×400
+// Квадрат карты с координатой, например G12: место строительства базы. Возвращает PNG 400×400
 export async function renderGrid(coordinate) {
   const cell = () => box({ flexGrow: 1, border: '1px solid rgba(255,255,255,0.20)' });
   const row = () => box({ flexGrow: 1 }, [cell(), cell(), cell(), cell()]);

@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS tickets (
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Тип тикета (клан, коллер, медиа, модератор); старые заявки получают 'clan'
+-- Тип тикета; для старых заявок применяется прежний идентификатор 'clan'
 ALTER TABLE tickets ADD COLUMN IF NOT EXISTS ticket_type TEXT NOT NULL DEFAULT 'clan';
 ALTER TABLE tickets ADD COLUMN IF NOT EXISTS log_message_id TEXT;
 
@@ -125,7 +125,7 @@ CREATE TABLE IF NOT EXISTS user_warns (
 
 CREATE INDEX IF NOT EXISTS user_warns_guild_user_active_idx ON user_warns (guild_id, user_id, active);
 
--- Идеи и предложения по развитию клана
+-- Идеи и предложения по развитию сервера
 CREATE TABLE IF NOT EXISTS ideas (
   id            BIGSERIAL PRIMARY KEY,
   guild_id      TEXT        NOT NULL,

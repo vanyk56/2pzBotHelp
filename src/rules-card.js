@@ -91,7 +91,7 @@ async function toPng(tree, height) {
 // Заголовок набора правил: та же карточка, крупное название и число разделов
 export async function renderRulesHeader({ heading, sectionCount, height }) {
   const tree = frame(height, [
-    topLabel('2PZ', `${sectionCount} ${plural(sectionCount, 'РАЗДЕЛ', 'РАЗДЕЛА', 'РАЗДЕЛОВ')}`),
+    topLabel('DISCORD', `${sectionCount} ${plural(sectionCount, 'РАЗДЕЛ', 'РАЗДЕЛА', 'РАЗДЕЛОВ')}`),
     box({ flexDirection: 'column', flexGrow: 1, justifyContent: 'center' }, [
       box({ background: ACCENT, borderRadius: 999, padding: '8px 24px', fontSize: 22, fontWeight: 700, alignSelf: 'flex-start' }, [
         'ПРАВИЛА',
@@ -165,7 +165,7 @@ export async function renderRulesSet(key, set) {
   return images;
 }
 
-// Команда /rules: публикует правила (публичные и клановые) и закрепляет их в выбранном канале
+// Команда /rules: публикует правила (публичные и внутренние) и закрепляет их в выбранном канале
 export const RULES_COMMAND = {
   name: 'rules',
   description: 'Опубликовать и закрепить правила сервера картинками',

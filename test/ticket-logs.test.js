@@ -13,7 +13,7 @@ test('extractTicketDetails извлекает имя, часы, steam, telegram,
     { id: 'hours', label: 'Сколько у вас часов?', value: '2500' },
     { id: 'age', label: 'Сколько вам лет?', value: '18' },
     { id: 'daily_online', label: 'Ваш суточный средний онлайн?', value: '6-8 часов' },
-    { id: 'goal', label: 'Цель посещения клана?', value: 'Играть турниры' },
+    { id: 'goal', label: 'Почему хотите присоединиться?', value: 'Играть турниры' },
     { id: 'steam', label: 'Steam ID или ссылка на профиль', value: '76561198012345678' },
     { id: 'telegram', label: 'Telegram', value: '@daniil_pro' },
   ];
@@ -47,7 +47,7 @@ test('extractTicketDetails корректно работает с JSON стро�
   assert.equal(parsed.name, 'Алексей');
 });
 
-test('buildTicketLogEmbed формирует правильный embed для доноса на соклановца', () => {
+test('buildTicketLogEmbed формирует правильный embed для жалобы на участника', () => {
   const ticket = {
     id: 55,
     user_id: '123456789012345678',
@@ -65,12 +65,12 @@ test('buildTicketLogEmbed формирует правильный embed для �
   const embed = buildTicketLogEmbed({
     action: 'created',
     ticket,
-    type: { name: 'Донос на соклановца' },
+    type: { name: 'Жалоба на участника' },
     answers,
   }).toJSON();
 
   assert.equal(embed.color, LOG_COLORS.created);
-  assert.equal(embed.title, '🎫 Новый тикет: Донос на соклановца');
+  assert.equal(embed.title, '🎫 Новый тикет: Жалоба на участника');
   assert.ok(embed.fields.some((f) => f.name === '📝 Имя' && f.value === 'Денис'));
   assert.ok(embed.fields.some((f) => f.name === '🎯 Нарушитель' && f.value === 'BadGuy#1234'));
   assert.ok(embed.fields.some((f) => f.name === '📅 Когда произошло' && f.value === 'Сегодня в 19:30'));
@@ -95,12 +95,12 @@ test('buildTicketLogEmbed формирует правильный embed для �
   const embed = buildTicketLogEmbed({
     action: 'created',
     ticket,
-    type: { name: 'Заявка в клан 2pz' },
+    type: { name: 'Заявка на участие' },
     answers,
   }).toJSON();
 
   assert.equal(embed.color, LOG_COLORS.created);
-  assert.equal(embed.title, '🎫 Новый тикет: Заявка в клан 2pz');
+  assert.equal(embed.title, '🎫 Новый тикет: Заявка на участие');
   assert.ok(embed.footer.text.includes('#42'));
 
   const fields = embed.fields;
@@ -124,7 +124,7 @@ test('buildTicketLogEmbed формирует правильный embed для �
   const acceptedEmbed = buildTicketLogEmbed({
     action: 'accepted',
     ticket,
-    type: { name: 'Клан' },
+    type: { name: 'Заявка на участие' },
     answers,
     decidedBy: '999',
     roleNote: 'Роль выдана',
@@ -137,7 +137,7 @@ test('buildTicketLogEmbed формирует правильный embed для �
   const rejectedEmbed = buildTicketLogEmbed({
     action: 'rejected',
     ticket,
-    type: { name: 'Клан' },
+    type: { name: 'Заявка на участие' },
     answers,
     decidedBy: '999',
     reason: 'Мало часов в игре',
@@ -151,7 +151,7 @@ test('buildTicketLogPayload добавляет кнопку-ссылку на в
   const payload = buildTicketLogPayload({
     action: 'created',
     ticket: { id: 1, user_id: '123', channel_id: '456' },
-    type: { name: 'Клан' },
+    type: { name: 'Заявка на участие' },
     answers: [],
     threadUrl: 'https://discord.com/channels/123/456',
   });

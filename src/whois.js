@@ -42,7 +42,7 @@ export function buildWhoisEmbed({
     .setDescription(
       `**Упоминание:** <@${targetUser.id}>\n` +
         `**ID пользователя:** \`${targetUser.id}\`\n` +
-        `**Статус в клане:** ${isAccepted ? '✅ **Принят в клан**' : '⚪ *Не состоит в базе*'}\n`,
+        `**Статус заявки:** ${isAccepted ? '✅ **Заявка принята**' : '⚪ *Не состоит в базе*'}\n`,
     )
     .setTimestamp(new Date());
 
@@ -55,7 +55,7 @@ export function buildWhoisEmbed({
     const dateText = acceptedUnix ? `<t:${acceptedUnix}:D>` : '*неизвестно*';
 
     embed.addFields({
-      name: '🛡️ Данные соклановца',
+      name: '🛡️ Данные игрока',
       value:
         `• **Имя:** ${profile.real_name || '*не указано*'}\n` +
         `• **Часы в анкете:** ${profile.hours || '*не указано*'}\n` +

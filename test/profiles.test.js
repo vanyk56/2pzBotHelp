@@ -86,9 +86,9 @@ test('parseProfilesPageId извлекает номер страницы из cu
 });
 
 test('renderProfilesMessage для пустого списка возвращает сообщение об отсутствии игроков', () => {
-  const result = renderProfilesMessage([], 0, '2pz');
+  const result = renderProfilesMessage([], 0, 'Тестовый сервер');
   const embed = result.embeds[0].toJSON();
-  assert.equal(embed.title, '👥 Принятые игроки · 2pz');
+  assert.equal(embed.title, '👥 Принятые игроки · Тестовый сервер');
   assert.equal(embed.description, 'В базе данных пока нет сохранённых игроков.');
   assert.equal(result.components.length, 0);
 });
@@ -107,7 +107,7 @@ test('renderProfilesMessage с игроками строит поля и кно�
   }));
 
   // Первая страница (0)
-  const page0 = renderProfilesMessage(sampleProfiles, 0, '2pz');
+  const page0 = renderProfilesMessage(sampleProfiles, 0, 'Тестовый сервер');
   const embed0 = page0.embeds[0].toJSON();
   assert.equal(embed0.fields.length, 5);
   assert.ok(embed0.footer.text.includes('Страница 1 из 3 · Всего игроков: 12'));
@@ -121,7 +121,7 @@ test('renderProfilesMessage с игроками строит поля и кно�
   assert.equal(row0.components[3].custom_id, PROFILES_DELETE_PROMPT); // Кнопка «Удалить»
 
   // Последняя страница (2)
-  const page2 = renderProfilesMessage(sampleProfiles, 2, '2pz');
+  const page2 = renderProfilesMessage(sampleProfiles, 2, 'Тестовый сервер');
   const embed2 = page2.embeds[0].toJSON();
   assert.equal(embed2.fields.length, 2); // 12 - 10 = 2 игрока
   const row2 = page2.components[0].toJSON();
@@ -151,9 +151,9 @@ test('renderDeleteSelectMessage строит выпадающее меню с о
     },
   ];
 
-  const result = renderDeleteSelectMessage(sampleProfiles, '2pz');
+  const result = renderDeleteSelectMessage(sampleProfiles, 'Тестовый сервер');
   assert.equal(result.embeds.length, 1);
-  assert.equal(result.embeds[0].toJSON().title, '🗑️ Удаление профиля игрока · 2pz');
+  assert.equal(result.embeds[0].toJSON().title, '🗑️ Удаление профиля игрока · Тестовый сервер');
 
   assert.equal(result.components.length, 2);
   const selectMenu = result.components[0].toJSON().components[0];

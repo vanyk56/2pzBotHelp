@@ -24,7 +24,7 @@ export async function renderVerdictCard({
   status = 'rejected', // 'accepted' | 'rejected' | 'closed'
   reason = null,
   moderator = 'Модерация',
-  guildName = '2PZ CLAN',
+  guildName = 'Discord-сервер',
   messagesCount = 0,
 }) {
   const isRejected = status === 'rejected';
@@ -168,7 +168,7 @@ export async function renderVerdictCard({
           box({ fontSize: '15px', color: '#d1d5db' }, [
             isRejected
               ? 'Если у вас есть вопросы или вы улучшили показатели, вы можете подать новый тикет.'
-              : 'Добро пожаловать в состав 2PZ!',
+              : 'Модераторы одобрили вашу заявку.',
           ]),
         ]),
       ]),
@@ -185,7 +185,7 @@ export async function renderVerdictCard({
           box({ fontSize: '12px', color: '#6b7280' }, [
             messagesCount > 0 ? `Сообщений в тикете: ${messagesCount}` : 'Официальное уведомление',
           ]),
-          box({ fontSize: '12px', color: '#6b7280' }, ['2PZ Management Bot']),
+          box({ fontSize: '12px', color: '#6b7280' }, ['Ассистент сервера']),
         ],
       ),
     ],
@@ -201,7 +201,7 @@ export async function renderVerdictCard({
 export async function renderDialogueCard({
   ticketId = 0,
   typeName = 'Тикет',
-  guildName = '2PZ CLAN',
+  guildName = 'Discord-сервер',
   messages = [],
 }) {
   const WIDTH = 800;
@@ -330,7 +330,7 @@ export async function renderDialogueCard({
         },
         [
           box({ fontSize: '12px', color: '#6b7280' }, ['Официальная копия диалога тикета']),
-          box({ fontSize: '12px', color: '#6b7280' }, ['2PZ Clan Bot']),
+          box({ fontSize: '12px', color: '#6b7280' }, ['Ассистент сервера']),
         ],
       ),
     ],

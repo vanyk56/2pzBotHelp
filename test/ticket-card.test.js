@@ -10,11 +10,11 @@ import {
 test('renderVerdictCard генерирует валидный PNG для отказанного тикета', async () => {
   const png = await renderVerdictCard({
     ticketId: 101,
-    typeName: 'Заявка в клан 2pz',
+    typeName: 'Заявка на участие',
     status: 'rejected',
     reason: 'Недостаточно часов',
     moderator: 'Admin',
-    guildName: '2PZ CLAN',
+    guildName: 'Тестовый сервер',
   });
 
   assert.ok(Buffer.isBuffer(png));
@@ -32,7 +32,7 @@ test('renderVerdictCard генерирует валидный PNG для при�
     typeName: 'Коллер (16+)',
     status: 'accepted',
     moderator: 'Leader',
-    guildName: '2PZ CLAN',
+    guildName: 'Тестовый сервер',
   });
 
   assert.ok(Buffer.isBuffer(png));
@@ -42,8 +42,8 @@ test('renderVerdictCard генерирует валидный PNG для при�
 test('renderDialogueCard генерирует валидный PNG истории сообщений тикета', async () => {
   const png = await renderDialogueCard({
     ticketId: 103,
-    typeName: 'Медиа клана',
-    guildName: '2PZ CLAN',
+    typeName: 'Медиа',
+    guildName: 'Тестовый сервер',
     messages: [
       { author: { username: 'streamer' }, content: 'Привет! Вот мой канал twitch.tv/streamer' },
       { author: { username: 'Mod', bot: false }, isStaff: true, content: 'Привет, онлайн стабильный?' },

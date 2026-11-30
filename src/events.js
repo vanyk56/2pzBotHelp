@@ -60,7 +60,7 @@ export const EVENT_COMMAND = {
     },
     {
       name: 'grid',
-      description: 'Клетка карты, где строится клан, например: G12 (необязательно)',
+      description: 'Клетка карты для строительства базы, например: G12 (необязательно)',
       type: ApplicationCommandOptionType.String,
       required: false,
       max_length: 10,

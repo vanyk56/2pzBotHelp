@@ -53,7 +53,7 @@ test('buildIdeaMessagePayload формирует сообщение идеи с 
     user_id: '123456789',
     username: 'RustPro',
     title: 'Турнир 2x2 на арене',
-    content: 'Предлагаю устроить внутриклановый турнир в субботу вечером.',
+    content: 'Предлагаю устроить турнир для участников в субботу вечером.',
     created_at: new Date('2026-10-28T02:00:00Z'),
   };
 
@@ -61,13 +61,13 @@ test('buildIdeaMessagePayload формирует сообщение идеи с 
     idea,
     yesCount: 5,
     noCount: 1,
-    guildName: '2pz Clan',
+    guildName: 'Тестовый сервер',
   });
 
   assert.equal(payload.embeds.length, 1);
   const embed = payload.embeds[0].toJSON();
   assert.ok(embed.title.includes('Турнир 2x2'));
-  assert.ok(embed.description.includes('внутриклановый турнир'));
+  assert.ok(embed.description.includes('турнир для участников'));
   assert.ok(embed.fields.some((f) => f.name === '👤 Автор' && f.value.includes('123456789')));
 
   const btns = payload.components[0].toJSON().components;
@@ -119,7 +119,7 @@ test('buildDecidedIdeaMessagePayload строит плашку с вердикт
     decidedBy: '987654321',
     decisionNote: 'Отличная идея, проведем в пятницу!',
     counts: { yes: 12, no: 2 },
-    guildName: '2pz Clan',
+    guildName: 'Тестовый сервер',
   });
 
   assert.equal(payload.embeds.length, 1);

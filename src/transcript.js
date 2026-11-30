@@ -54,7 +54,7 @@ export function generateHtmlTranscript({
 }) {
   const typeName = type?.name || ticket?.ticket_type || 'Тикет';
   const ticketId = ticket?.id ? `#${ticket.id}` : '';
-  const guildName = guild?.name || '2pz';
+  const guildName = guild?.name || 'Discord-сервер';
   const guildIcon = guild?.iconURL?.() || null;
   const username = ticket?.username || 'Игрок';
   const userId = ticket?.user_id || '—';
@@ -380,7 +380,7 @@ export function generateHtmlTranscript({
     </div>
 
     <div class="footer">
-      Архив переписки сгенерирован ботом 2pz · ${new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })} (МСК)
+      Архив переписки сгенерирован ботом · ${new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })} (МСК)
     </div>
   </div>
 </body>
